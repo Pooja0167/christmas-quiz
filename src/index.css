@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine: #0F3D2E;
+  --color-holly: #B3202A;
+  --color-snow: #F8FAF7;
+  --color-gold: #D4AF37;
+}
+.snow {
+  position: fixed; inset: 0; pointer-events: none;
+  background-image: radial-gradient(white 2px, transparent 3px), radial-gradient(white 1px, transparent 2px);
+  background-size: 120px 120px, 70px 70px;
+  opacity: 0.35;
+  animation: fall 12s linear infinite;
+}
+@keyframes fall { to { background-position: 0 840px, 0 840px; } }
+.pop { animation: pop 0.5s ease-out; }
+@keyframes pop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
