@@ -1,42 +1,35 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import Home from './components/Home'
 import Quiz from './components/Quiz'
 import Result from './components/Result'
-import Portfolio from './components/Portfolio'
+import VideoScene from './components/VideoScene'
 
 export default function App() {
   const [screen, setScreen] = useState('home')
   const [name, setName] = useState('')
   const [score, setScore] = useState(0)
 
+  useEffect(() => {
+    if (screen !== 'wait') return
+    const id = setTimeout(() => setScreen('outro'), 3000)
+    return () => clearTimeout(id)
+  }, [screen])
+
+  const center = 'flex min-h-full items-center justify-center p-3'
+
   return (
-    <main className="min-h-screen flex flex-col items-center gap-8 bg-pine px-4 py-10 text-center">
-      <div className="snow" aria-hidden="true" />
-
-      {screen === 'home' && (
-        <>
-          <header className="text-snow">
-            <p className="text-6xl animate-bounce" aria-hidden="true">🎄</p>
-            <h1 className="text-4xl font-bold text-gold">Pooja Prajapati</h1>
-            <p>Frontend Developer</p>
-          </header>
-          <section className="flex flex-col items-center gap-3 text-snow">
-            <h2 className="text-2xl font-bold">Christmas Quiz & Gift Challenge 2026</h2>
-            <label>
-              Your name (optional)
-              <input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} className="mt-1 block rounded-lg bg-snow px-3 py-2 text-pine" />
-            </label>
-            <button type="button" onClick={() => setScreen('quiz')} className="rounded-full bg-holly px-8 py-3 font-semibold cursor-pointer hover:scale-105 transition">Start Challenge 🎁</button>
-          </section>
-          <Portfolio />
-        </>
-      )}
-
+    <main className="h-dvh overflow-y-auto bg-pine text-center">
+      {screen === 'home' && <Home name={name} setName={setName} onStart={() => setScreen('intro')} />}
+      {screen === 'intro' && <VideoScene title="Get ready! 🎄" onDone={() => setScreen('quiz')} />}
       {screen === 'quiz' && (
-        <Quiz onFinish={(s) => { setScore(s); setScreen('result') }} />
+        <div className={center}><Quiz onFinish={(s) => { setScore(s); setScreen('wait') }} /></div>
       )}
-
+      {screen === 'wait' && (
+        <div className={center}><p role="status" className="animate-pulse text-2xl font-bold text-gold">Santa is checking your answers… 🎅</p></div>
+      )}
+      {screen === 'outro' && <VideoScene title="Your gift is coming! 🎁" onDone={() => setScreen('result')} />}
       {screen === 'result' && (
-        <Result name={name.trim() || 'Friend'} score={score} onReplay={() => setScreen('home')} />
+        <div className={center}><Result name={name.trim() || 'Friend'} score={score} onReplay={() => setScreen('home')} /></div>
       )}
     </main>
   )
