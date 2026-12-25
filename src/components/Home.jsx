@@ -16,7 +16,8 @@ export default function Home({ name, setName, onStart }) {
   }, [i])
 
   return (
-<header className="relative flex h-full w-full flex-col justify-end overflow-hidden text-snow">      <AnimatePresence>
+    <header className="relative flex min-h-full w-full flex-col justify-end overflow-hidden text-snow">
+      <AnimatePresence>
         <motion.img key={i} src={`/characters/${slides[i].img}`} alt=""
           className="absolute inset-0 h-full w-full object-cover"
           initial={{ opacity: 0, scale: 1 }} animate={{ opacity: 1, scale: 1.12 }} exit={{ opacity: 0 }}
@@ -25,11 +26,9 @@ export default function Home({ name, setName, onStart }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
       <div className="relative flex flex-col items-center gap-3 p-6 pb-12">
-        <h1 className="text-5xl font-bold text-gold md:text-7xl">Pooja Prajapati</h1>
-        <p className="text-xl">Frontend Developer · Christmas Quiz 2026</p>
-        <motion.p key={i} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="max-w-xl text-2xl italic">
-          “{slides[i].msg}”
-        </motion.p>
+        <h1 className="text-4xl font-bold text-gold md:text-7xl">Pooja Prajapati</h1>
+        <p className="text-lg">Frontend Developer · Christmas Quiz 2026</p>
+        <p className="max-w-xl text-lg italic md:text-2xl">“{slides[i].msg}”</p>
         <div className="flex gap-3">
           {slides.map((s, n) => (
             <button key={s.img} type="button" onClick={() => setI(n)} aria-label={`Photo ${n + 1}`}
@@ -38,10 +37,9 @@ export default function Home({ name, setName, onStart }) {
         </div>
         <input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} aria-label="Your name (optional)"
           placeholder="Your name (optional)" className="rounded-full bg-snow px-5 py-3 text-pine" />
-        <motion.button type="button" onClick={onStart} animate={{ scale: [1, 1.08, 1] }} transition={{ duration: 1.5, repeat: Infinity }}
-          className="cursor-pointer rounded-full bg-holly px-10 py-4 text-xl font-bold">
+        <button type="button" onClick={onStart} className="cursor-pointer rounded-full bg-holly px-10 py-4 text-xl font-bold">
           Start Challenge 🎁
-        </motion.button>
+        </button>
       </div>
     </header>
   )

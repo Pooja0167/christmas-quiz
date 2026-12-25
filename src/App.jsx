@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Home from './components/Home'
-import Quiz from './components/Quiz'
-import Result from './components/Result'
+import QuizGame from './components/QuizGame'
+import ResultScreen from './components/ResultScreen'
 import VideoScene from './components/VideoScene'
 
 export default function App() {
@@ -22,14 +22,14 @@ export default function App() {
       {screen === 'home' && <Home name={name} setName={setName} onStart={() => setScreen('intro')} />}
       {screen === 'intro' && <VideoScene title="Get ready! 🎄" onDone={() => setScreen('quiz')} />}
       {screen === 'quiz' && (
-        <div className={center}><Quiz onFinish={(s) => { setScore(s); setScreen('wait') }} /></div>
+        <div className={center}><QuizGame onFinish={(s) => { setScore(s); setScreen('wait') }} /></div>
       )}
       {screen === 'wait' && (
         <div className={center}><p role="status" className="animate-pulse text-2xl font-bold text-gold">Santa is checking your answers… 🎅</p></div>
       )}
       {screen === 'outro' && <VideoScene title="Your gift is coming! 🎁" onDone={() => setScreen('result')} />}
       {screen === 'result' && (
-        <div className={center}><Result name={name.trim() || 'Friend'} score={score} onReplay={() => setScreen('home')} /></div>
+        <div className={center}><ResultScreen name={name.trim() || 'Friend'} score={score} onReplay={() => setScreen('home')} /></div>
       )}
     </main>
   )
