@@ -3,7 +3,7 @@ import Home from './components/Home'
 import QuizGame from './components/QuizGame'
 import ResultScreen from './components/ResultScreen'
 import VideoScene from './components/VideoScene'
-
+import CheckingScreen from './components/CheckingScreen'
 export default function App() {
   const [screen, setScreen] = useState('home')
   const [name, setName] = useState('')
@@ -24,9 +24,7 @@ export default function App() {
       {screen === 'quiz' && (
         <div className={center}><QuizGame onFinish={(s) => { setScore(s); setScreen('wait') }} /></div>
       )}
-      {screen === 'wait' && (
-        <div className={center}><p role="status" className="animate-pulse text-2xl font-bold text-gold">Santa is checking your answers… 🎅</p></div>
-      )}
+    {screen === 'wait' && <CheckingScreen />}
       {screen === 'outro' && <VideoScene title="Your gift is coming! 🎁" onDone={() => setScreen('result')} />}
       {screen === 'result' && (
         <div className={center}><ResultScreen name={name.trim() || 'Friend'} score={score} onReplay={() => setScreen('home')} /></div>
